@@ -390,27 +390,134 @@ function initializeSearch() {
     }
 }
 
-// Mobile responsiveness
-function handleMobileMenu() {
+// Mobile Menu Toggle
+let menuButton = null;
+let menuOverlay = null;
+
+function createMobileMenu() {
     const sidebar = document.querySelector('.fixed.left-0');
-    const menuButton = document.createElement('button');
     
-    if (window.innerWidth <= 1024) {
+    // Only create menu button if it doesn't exist and screen is mobile
+    if (window.innerWidth <= 1024 && !menuButton) {
+        // Create menu button
+        menuButton = document.createElement('button');
         menuButton.innerHTML = '<i data-lucide="menu"></i>';
-        menuButton.className = 'fixed top-4 left-4 z-50 p-2 bg-white rounded-lg shadow-lg lg:hidden';
+        menuButton.className = 'mobile-menu-btn fixed top-4 left-4 z-50 p-3 bg-white rounded-lg shadow-lg transition-all duration-200 hover:bg-gray-50';
+        menuButton.setAttribute('aria-label', 'Toggle Menu');
         
-        menuButton.addEventListener('click', () => {
-            sidebar.classList.toggle('open');
+        // Create overlay
+        menuOverlay = document.createElement('div');
+        menuOverlay.className = 'mobile-menu-overlay fixed inset-0 bg-black bg-opacity-50 z-40 hidden transition-opacity duration-300';
+        
+        // Toggle sidebar on button click
+        menuButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleSidebar();
         });
         
+        // Close sidebar when clicking overlay
+        menuOverlay.addEventListener('click', () => {
+            closeSidebar();
+        });
+        
+        // Close sidebar when clicking a nav item
+        const navItems = sidebar.querySelectorAll('.nav-item');
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                if (window.innerWidth <= 1024) {
+                    closeSidebar();
+                }
+            });
+        });
+        
+        // Append to body
         document.body.appendChild(menuButton);
+        document.body.appendChild(menuOverlay);
+        
+        // Initialize icons
         lucide.createIcons();
+    } else if (window.innerWidth > 1024 && menuButton) {
+        // Remove mobile menu elements on larger screens
+        removeMobileMenu();
     }
 }
 
-// Initialize mobile menu on resize
-window.addEventListener('resize', debounce(handleMobileMenu, 250));
-window.addEventListener('load', handleMobileMenu);
+function toggleSidebar() {
+    const sidebar = document.querySelector('.fixed.left-0');
+    const isOpen = sidebar.classList.contains('open');
+    
+    if (isOpen) {
+        closeSidebar();
+    } else {
+        openSidebar();
+    }
+}
+
+function openSidebar() {
+    const sidebar = document.querySelector('.fixed.left-0');
+    sidebar.classList.add('open');
+    menuOverlay.classList.remove('hidden');
+    menuOverlay.classList.add('active');
+    
+    // Change menu icon to close icon
+    if (menuButton) {
+        menuButton.innerHTML = '<i data-lucide="x"></i>';
+        lucide.createIcons();
+    }
+    
+    // Prevent body scroll when menu is open
+    document.body.style.overflow = 'hidden';
+}
+
+function closeSidebar() {
+    const sidebar = document.querySelector('.fixed.left-0');
+    sidebar.classList.remove('open');
+    menuOverlay.classList.remove('active');
+    menuOverlay.classList.add('hidden');
+    
+    // Change close icon back to menu icon
+    if (menuButton) {
+        menuButton.innerHTML = '<i data-lucide="menu"></i>';
+        lucide.createIcons();
+    }
+    
+    // Restore body scroll
+    document.body.style.overflow = '';
+}
+
+function removeMobileMenu() {
+    if (menuButton) {
+        menuButton.remove();
+        menuButton = null;
+    }
+    if (menuOverlay) {
+        menuOverlay.remove();
+        menuOverlay = null;
+    }
+    
+    // Ensure sidebar is visible and body scroll is restored
+    const sidebar = document.querySelector('.fixed.left-0');
+    sidebar.classList.remove('open');
+    document.body.style.overflow = '';
+}
+
+// Handle window resize
+function handleResize() {
+    createMobileMenu();
+}
+
+// Initialize mobile menu on load
+window.addEventListener('load', createMobileMenu);
+
+// Handle resize with debounce
+window.addEventListener('resize', debounce(handleResize, 250));
+
+// Close sidebar on escape key
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && window.innerWidth <= 1024) {
+        closeSidebar();
+    }
+});
 
 // Notification system (demo)
 function showNotification(message, type = 'info') {
