@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Library Management</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-50 font-inter">
+    <!-- Sidebar -->
+    <div class="fixed left-0 top-0 h-full w-60 bg-white border-r border-gray-200 z-30">
+        <div class="flex flex-col h-full">
+            <!-- Logo -->
+            <div class="flex items-center px-6 py-5 border-b border-gray-100">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+                        <i data-lucide="book-open" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-semibold text-gray-900">Library App</span>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="flex-1 px-4 py-6 space-y-2">
+                <a href="#" data-page="index.html" class="nav-item flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                    Dashboard
+                </a>
+                <a href="#" data-page="members.html" class="nav-item flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+                    Members
+                </a>
+                <a href="#" data-page="add-books.html" class="nav-item flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="book-plus" class="w-5 h-5 mr-3"></i>
+                    Add Books
+                </a>
+                <a href="#" data-page="checkout-books.html" class="nav-item flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="book-check" class="w-5 h-5 mr-3"></i>
+                    Check-out Books
+                </a>
+                <a href="#" data-page="analytics.html" class="nav-item flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="bar-chart-3" class="w-5 h-5 mr-3"></i>
+                    Analytics
+                </a>
+                <a href="#" data-page="settings.html" class="nav-item active flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+                    Settings
+                </a>
+                <a href="#" data-page="help.html" class="nav-item flex items-center px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200">
+                    <i data-lucide="help-circle" class="w-5 h-5 mr-3"></i>
+                    Help
+                </a>
+            </nav>
+
+            <!-- Logout -->
+            <div class="px-4 pb-6">
+                <button class="nav-item flex items-center w-full px-3 py-2.5 text-sm font-medium rounded-xl transition-all duration-200 text-red-600 hover:bg-red-50">
+                    <i data-lucide="log-out" class="w-5 h-5 mr-3"></i>
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="ml-60">
+        <!-- Top Navbar -->
+        <header class="sticky top-0 bg-white border-b border-gray-200 z-20">
+            <div class="flex items-center justify-between px-8 py-4">
+                <!-- Search Bar -->
+                <div class="flex-1 max-w-2xl">
+                    <div class="relative">
+                        <i data-lucide="search" class="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-gray-400"></i>
+                        <input type="text" placeholder="Search settings..." 
+                               class="w-full pl-12 pr-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Right Section -->
+                <div class="flex items-center space-x-4 ml-8">
+                    <!-- Save Button -->
+                    <button class="px-4 py-2 bg-emerald-500 text-white rounded-lg text-sm font-medium hover:bg-emerald-600 transition-colors duration-200">
+                        <i data-lucide="save" class="w-4 h-4 mr-2 inline"></i>
+                        Save Changes
+                    </button>
+
+                    <!-- Notifications -->
+                    <button class="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-all duration-200">
+                        <i data-lucide="bell" class="w-5 h-5"></i>
+                        <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 rounded-full"></span>
+                    </button>
+
+                    <!-- User Profile -->
+                    <div class="flex items-center space-x-3">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" 
+                             alt="User" class="w-8 h-8 rounded-full">
+                        <div class="hidden md:block">
+                            <p class="text-sm font-medium text-gray-900">Admin</p>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-gray-400"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Settings Content -->
+        <main class="p-8">
+            <!-- Page Header -->
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900">Settings</h1>
+                    <p class="text-gray-600 mt-1">Manage your library system preferences</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                <!-- Settings Navigation -->
+                <div class="lg:col-span-1">
+                    <div class="bg-white rounded-2xl p-4 border border-gray-100 sticky top-24">
+                        <nav class="space-y-2">
+                            <button class="settings-tab active w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200">
+                                <i data-lucide="building" class="w-4 h-4 mr-3 inline"></i>
+                                General
+                            </button>
+                            <button class="settings-tab w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200">
+                                <i data-lucide="users" class="w-4 h-4 mr-3 inline"></i>
+                                User Management
+                            </button>
+                            <button class="settings-tab w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200">
+                                <i data-lucide="book" class="w-4 h-4 mr-3 inline"></i>
+                                Library Policies
+                            </button>
+                            <button class="settings-tab w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200">
+                                <i data-lucide="bell" class="w-4 h-4 mr-3 inline"></i>
+                                Notifications
+                            </button>
+                            <button class="settings-tab w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200">
+                                <i data-lucide="shield" class="w-4 h-4 mr-3 inline"></i>
+                                Security
+                            </button>
+                            <button class="settings-tab w-full text-left px-4 py-3 text-sm font-medium rounded-xl transition-all duration-200">
+                                <i data-lucide="database" class="w-4 h-4 mr-3 inline"></i>
+                                Backup & Export
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+
+                <!-- Settings Content -->
+                <div class="lg:col-span-3 space-y-6">
+                    <!-- General Settings -->
+                    <div class="settings-content active bg-white rounded-2xl p-6 border border-gray-100">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">General Settings</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Library Information -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Library Information</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Library Name</label>
+                                        <input type="text" value="Central Public Library" 
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Library Code</label>
+                                        <input type="text" value="CPL001" 
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Contact Information -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Contact Information</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                        <input type="tel" value="+1 (555) 123-4567" 
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                                        <input type="email" value="info@centrallibrary.org" 
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                </div>
+                                <div class="mt-6">
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Address</label>
+                                    <textarea rows="3" placeholder="Enter library address..." 
+                                              class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200 resize-none">123 Main Street, Downtown, City 12345</textarea>
+                                </div>
+                            </div>
+
+                            <!-- Operating Hours -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Operating Hours</h4>
+                                <div class="space-y-4">
+                                    <div class="grid grid-cols-3 gap-4 items-center">
+                                        <span class="text-sm text-gray-700">Monday - Friday</span>
+                                        <input type="time" value="09:00" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                        <input type="time" value="18:00" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-4 items-center">
+                                        <span class="text-sm text-gray-700">Saturday</span>
+                                        <input type="time" value="10:00" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                        <input type="time" value="16:00" class="px-3 py-2 bg-gray-50 border border-gray-200 rounded-lg text-sm">
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-4 items-center">
+                                        <span class="text-sm text-gray-700">Sunday</span>
+                                        <span class="text-sm text-gray-500 col-span-2">Closed</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- System Preferences -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">System Preferences</h4>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Dark Mode</p>
+                                            <p class="text-xs text-gray-500">Enable dark theme for the interface</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" class="sr-only peer">
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-emerald-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Email Notifications</p>
+                                            <p class="text-xs text-gray-500">Receive system notifications via email</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-emerald-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Auto Backup</p>
+                                            <p class="text-xs text-gray-500">Automatically backup data daily</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-emerald-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management Settings -->
+                    <div class="settings-content bg-white rounded-2xl p-6 border border-gray-100 hidden">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">User Management</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Default Member Settings -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Default Member Settings</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Default Membership Duration</label>
+                                        <select class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                            <option>1 Year</option>
+                                            <option>6 Months</option>
+                                            <option>3 Months</option>
+                                            <option>1 Month</option>
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Maximum Books per Member</label>
+                                        <input type="number" value="5" min="1" max="20"
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Member Types -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Member Types</h4>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Student</p>
+                                            <p class="text-sm text-gray-500">5 books, 14 days loan period</p>
+                                        </div>
+                                        <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">Edit</button>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Faculty</p>
+                                            <p class="text-sm text-gray-500">10 books, 30 days loan period</p>
+                                        </div>
+                                        <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">Edit</button>
+                                    </div>
+                                    <div class="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                                        <div>
+                                            <p class="font-medium text-gray-900">Public</p>
+                                            <p class="text-sm text-gray-500">3 books, 7 days loan period</p>
+                                        </div>
+                                        <button class="text-emerald-600 hover:text-emerald-700 text-sm font-medium">Edit</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Library Policies Settings -->
+                    <div class="settings-content bg-white rounded-2xl p-6 border border-gray-100 hidden">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-6">Library Policies</h3>
+                        
+                        <div class="space-y-6">
+                            <!-- Loan Policies -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Loan Policies</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Default Loan Period (days)</label>
+                                        <input type="number" value="14" min="1" max="90"
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Maximum Renewals</label>
+                                        <input type="number" value="2" min="0" max="10"
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Fine Policies -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Fine Policies</h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Daily Fine Amount ($)</label>
+                                        <input type="number" value="0.50" step="0.01" min="0"
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium text-gray-700 mb-2">Maximum Fine ($)</label>
+                                        <input type="number" value="25.00" step="0.01" min="0"
+                                               class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Reservation Policies -->
+                            <div>
+                                <h4 class="text-md font-medium text-gray-900 mb-4">Reservation Policies</h4>
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-sm font-medium text-gray-900">Allow Reservations</p>
+                                            <p class="text-xs text-gray-500">Enable book reservations for members</p>
+                                        </div>
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" checked class="sr-only peer">
+                                            <div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-emerald-300 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                                        </label>
+                                    </div>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Reservation Hold Period (days)</label>
+                                            <input type="number" value="3" min="1" max="14"
+                                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Max Reservations per Member</label>
+                                            <input type="number" value="3" min="1" max="10"
+                                                   class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition-all duration-200">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Save Button -->
+                    <div class="flex items-center justify-end space-x-4 pt-6">
+                        <button type="button" class="px-6 py-3 text-gray-700 bg-gray-100 rounded-xl hover:bg-gray-200 transition-colors duration-200">
+                            Reset to Defaults
+                        </button>
+                        <button type="submit" class="px-6 py-3 bg-emerald-500 text-white rounded-xl hover:bg-emerald-600 transition-colors duration-200">
+                            <i data-lucide="save" class="w-4 h-4 mr-2 inline"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons and Settings Tabs
+        document.addEventListener('DOMContentLoaded', function() {
+            lucide.createIcons();
+            initializeSettingsTabs();
+        });
+
+        function initializeSettingsTabs() {
+            const tabs = document.querySelectorAll('.settings-tab');
+            const contents = document.querySelectorAll('.settings-content');
+
+            tabs.forEach((tab, index) => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs and contents
+                    tabs.forEach(t => t.classList.remove('active'));
+                    contents.forEach(c => {
+                        c.classList.add('hidden');
+                        c.classList.remove('active');
+                    });
+
+                    // Add active class to clicked tab and corresponding content
+                    tab.classList.add('active');
+                    if (contents[index]) {
+                        contents[index].classList.remove('hidden');
+                        contents[index].classList.add('active');
+                    }
+                });
+            });
+        }
+    </script>
+</body>
+</html>
